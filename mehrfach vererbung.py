@@ -51,3 +51,31 @@ class sub(super_a, super_b):
 print(sub.var_a, sub.var_b)
 obj = sub()
 print(obj.fun_a(), obj.fun_b())
+
+#######################
+
+#overriding
+
+class Level1:
+    var = 100
+    def fun(self):
+        return 101
+
+
+class Level2(Level1):
+    var = 200
+    def fun(self):
+        return 201
+
+
+class Level3(Level2):
+    pass
+
+
+obj = Level3()
+
+print(obj.var, obj.fun())
+#Die Klassenvariable var aus Level2 überschreibt die gleichnamige Variable aus Level1.
+#Die Methode fun() aus Level2 überschreibt die gleichnamige Methode aus Level1.
+#Python durchsucht die Vererbungshierarchie von unten nach oben
+und ist zufrieden mit der ersten gefundenen Entität mit dem gewünschten Namen.
