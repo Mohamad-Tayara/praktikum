@@ -32,3 +32,22 @@ obj = Level3()
 print(obj.variable_1, obj.var_1, obj.fun_1())
 print(obj.variable_2, obj.var_2, obj.fun_2())
 print(obj.variable_3, obj.var_3, obj.fun_3())
+
+##########################
+
+class super_a(object):
+    var_a = 10
+    def fun_a(self):
+        return 11
+
+class super_b(object):
+    var_b = 20
+    def fun_b(self):
+        return 21
+
+class sub(super_a, super_b):
+    pass
+
+print(sub.var_a, sub.var_b)
+obj = sub()
+print(obj.fun_a(), obj.fun_b())
